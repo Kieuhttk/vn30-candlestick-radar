@@ -256,6 +256,82 @@ def source_app(monkeypatch, root, configured="", include_live=True):
     return AppTest.from_string("from app.main import main\nmain()",default_timeout=30).run()
 
 
+def test_update_failure_shows_actual_cause_without_exposing_log(monkeypatch, tmp_path):
+    import hashlib, json
+    root = tmp_path/'project'
+    app = source_app(monkeypatch, root, 'storage/radar.db')
+    folder = root/'report/update_logs'
+    folder.mkdir(parents=True)
+    log = folder/'update_test.log'
+    secret = 'DO-NOT-SHOW-THIS-TEST-TOKEN'
+    log.write_text('RuntimeError: Thiếu biến môi trường: SSI_API_SECRET\n'+secret, encoding='utf-8')
+    (folder/'latest_status.json').write_text(json.dumps({
+        'state': 'failed', 'db_path': 'storage/radar.db', 'log_path': str(log),
+        'finished_at': '2026-11-30T09:00:00+07:00', 'returncode': 1,
+    }), encoding='utf-8')
+    before = hashlib.sha256((root/'storage/radar.db').read_bytes()).hexdigest()
+    app.run()
+    assert not app.exception
+    assert any('Thiếu thông tin SSI hợp lệ' in item.value for item in app.warning)
+    assert any(item.label == 'Chi tiết cập nhật dữ liệu' for item in app.expander)
+    assert any('update_data.py --db storage/radar.db' in item.value for item in app.code)
+    assert not any(secret in item.value for item in [*app.caption, *app.markdown, *app.warning, *app.code])
+    assert hashlib.sha256((root/'storage/radar.db').read_bytes()).hexdigest() == before
+
+
+def test_newer_direct_ingest_supersedes_old_failure_only_for_entire_universe(monkeypatch, tmp_path):
+    import json
+    from datetime import datetime
+    from data import db
+    root = tmp_path/'project'
+    app = source_app(monkeypatch, root, 'storage/radar.db')
+    folder = root/'report/update_logs'
+    folder.mkdir(parents=True)
+    (folder/'latest_status.json').write_text(json.dumps({
+        'state': 'failed', 'db_path': 'storage/radar.db',
+        'finished_at': '2026-10-29T16:00:00+07:00', 'returncode': 1,
+    }), encoding='utf-8')
+    app.run()
+    assert any('Lần nạp SSI gần nhất thất bại' in item.value for item in app.warning)
+    with closing(db.connect(root/'storage/radar.db')) as conn:
+        db.log_ingest(conn, 'FPT', 'ok', n_ohlc=1, now=datetime(2026, 10, 30, 16, tzinfo=db.VN))
+    app.run()
+    assert not app.exception
+    assert any('Lần nạp SSI gần nhất thất bại' in item.value for item in app.warning)
+    with closing(db.connect(root/'storage/radar.db')) as conn:
+        db.log_ingest(conn, 'ACB', 'ok', n_ohlc=1, now=datetime(2026, 10, 30, 16, tzinfo=db.VN))
+    app.run()
+    assert not app.exception
+    assert not any('Lần nạp SSI gần nhất thất bại' in item.value for item in app.warning)
+    assert any('sau bản ghi lỗi cũ' in item.value for item in app.caption)
+
+
+@pytest.mark.parametrize('payload', ['[]', 'null', '{broken', '{}'])
+def test_invalid_update_metadata_does_not_crash_dashboard(monkeypatch, tmp_path, payload):
+    root = tmp_path/'project'
+    app = source_app(monkeypatch, root, 'storage/radar.db')
+    folder = root/'report/update_logs'
+    folder.mkdir(parents=True)
+    (folder/'latest_status.json').write_text(payload, encoding='utf-8')
+    app.run()
+    assert not app.exception
+    assert any('Không đọc được trạng thái cập nhật' in item.value for item in app.caption)
+
+
+def test_demo_never_uses_live_update_failure(monkeypatch, tmp_path):
+    import json
+    root = tmp_path/'project'
+    app = source_app(monkeypatch, root, 'data_sample/radar_demo.db')
+    folder = root/'report/update_logs'
+    folder.mkdir(parents=True)
+    (folder/'latest_status.json').write_text(json.dumps({
+        'state': 'failed', 'db_path': 'data_sample/radar_demo.db', 'returncode': 1,
+    }), encoding='utf-8')
+    app.run()
+    assert not app.exception
+    assert not any('nạp SSI gần nhất thất bại' in item.value for item in app.warning)
+
+
 def test_source_switch_roundtrip_resets_date_and_keeps_filters_readonly(monkeypatch,tmp_path):
     from datetime import date
     import hashlib

@@ -124,3 +124,64 @@ def test_status_cli_preserves_vietnamese_with_cp1252_pipe(tmp_path):
     assert 'SQLite thực sự đang kiểm tra:' in result.stdout
     assert 'chưa gọi SSI hoặc thay đổi DB' in result.stdout
     assert path.read_bytes()==before
+
+
+def test_status_atomic_replace_retries_transient_windows_sharing_error(tmp_path, monkeypatch):
+    import json
+    replace = os.replace
+    attempts = []
+    def temporarily_locked(source, target):
+        attempts.append(str(source))
+        if len(attempts) < 3:
+            raise PermissionError(5, 'Access is denied')
+        return replace(source, target)
+    monkeypatch.setattr(update.os, 'replace', temporarily_locked)
+    monkeypatch.setattr(update.time, 'sleep', lambda _: None)
+    update.write_update_status(tmp_path, {'state': 'finished'})
+    folder = tmp_path/'report/update_logs'
+    assert json.loads((folder/'latest_status.json').read_text())['state'] == 'finished'
+    assert len(attempts) == 3
+    assert len(set(attempts)) == 1
+    assert not list(folder.glob('*.tmp'))
+
+
+def test_status_permanent_write_failure_keeps_previous_status(tmp_path, monkeypatch):
+    import json
+    update.write_update_status(tmp_path, {'state': 'finished', 'returncode': 0})
+    def denied(*_):
+        raise PermissionError(5, 'Access is denied')
+    monkeypatch.setattr(update.os, 'replace', denied)
+    monkeypatch.setattr(update.time, 'sleep', lambda _: None)
+    with pytest.raises(PermissionError):
+        update.write_update_status(tmp_path, {'state': 'running'})
+    folder = tmp_path/'report/update_logs'
+    assert json.loads((folder/'latest_status.json').read_text())['state'] == 'finished'
+    assert not list(folder.glob('*.tmp'))
+
+
+def test_launch_failure_includes_cause_in_actual_log(tmp_path):
+    import json
+    path, _ = project(tmp_path)
+    def fail(*_, **__):
+        raise OSError('Cannot start child process: test cause')
+    with pytest.raises(OSError):
+        update.run_update(tmp_path, path, fail)
+    folder = tmp_path/'report/update_logs'
+    status = json.loads((folder/'latest_status.json').read_text())
+    assert status['failure_stage'] == 'ingest'
+    assert 'Cannot start child process: test cause' in Path(status['log_path']).read_text()
+
+
+def test_failed_symbol_list_belongs_to_current_attempt(tmp_path):
+    import json
+    path, frame = project(tmp_path)
+    revised = frame.iloc[1:].copy()
+    revised[['open', 'high', 'low', 'close']] *= .9
+    assert update.run_update(tmp_path, path, offline_runner(path, revised)) == 1
+    status_path = tmp_path/'report/update_logs/latest_status.json'
+    assert json.loads(status_path.read_text())['failed_symbols'] == ['FPT']
+    def fails_before_any_symbol(command, **kwargs):
+        print('RuntimeError: Thiếu biến môi trường: SSI_API_KEY', file=kwargs['stdout'])
+        return subprocess.CompletedProcess(command, 1)
+    assert update.run_update(tmp_path, path, fails_before_any_symbol) == 1
+    assert json.loads(status_path.read_text())['failed_symbols'] == []

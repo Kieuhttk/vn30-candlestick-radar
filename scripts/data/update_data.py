@@ -11,6 +11,8 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
+import traceback
 
 ROOT = Path(__file__).resolve().parents[2]
 VN = timezone(timedelta(hours=7))
@@ -80,7 +82,16 @@ def write_update_status(root,payload):
     try:
         with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=folder,suffix='.tmp',delete=False) as handle:
             temp=Path(handle.name);json.dump(payload,handle,ensure_ascii=False,indent=2)
-        os.replace(temp,folder/'latest_status.json')
+        # Trên Windows, trình đọc/antivirus có thể giữ file trong thời gian rất ngắn.
+        # Giữ nguyên bản cũ và thử lại phép thay thế nguyên tử, không xóa file đích.
+        for attempt in range(6):
+            try:
+                os.replace(temp,folder/'latest_status.json')
+                break
+            except PermissionError:
+                if attempt == 5:
+                    raise
+                time.sleep(0.05 * 2 ** attempt)
     finally:
         if temp is not None:temp.unlink(missing_ok=True)
 
@@ -140,10 +151,14 @@ def run_update(root, db_path, runner=subprocess.run):
         report(f"Mốc ngày thường đã đóng: {closed_weekday()} (UTC+7; chưa trừ nghỉ lễ)")
         report(f"Nhật ký: {log_path}")
         payload=dict(state='running',started_at=datetime.now(VN).isoformat(),
-                     db_path=str(source),log_path=str(log_path),returncode=None)
+                     db_path=str(source),log_path=str(log_path),returncode=None,
+                     failure_stage='check_database')
         write_update_status(root,payload)
         try:
             before = latest_dates(source, symbols,closed_weekday())
+            with closing(sqlite3.connect(source.as_uri() + '?mode=ro', uri=True, timeout=30)) as conn:
+                previous_id = conn.execute('SELECT COALESCE(MAX(id),0) FROM ingest_log').fetchone()[0]
+            payload['failure_stage']='backup'
             backup = backup_sqlite(source, stamp)
             report(f"Đã sao lưu: {backup}")
             env = os.environ.copy()
@@ -151,9 +166,17 @@ def run_update(root, db_path, runner=subprocess.run):
             env["PYTHONIOENCODING"] = "utf-8"
             command = [sys.executable, "-m", "data.ingest", "--db", str(source), "--symbols-file", str(universe)]
             report("Đang nạp SSI. Chi tiết tiến trình được ghi trong file nhật ký ở trên...")
+            payload['failure_stage']='ingest'
             result = runner(command, cwd=str(root), env=env, stdout=log, stderr=subprocess.STDOUT, check=False)
             log.flush()
+            payload['failure_stage']='check_result'
             after = latest_dates(source, symbols,closed_weekday())
+            with closing(sqlite3.connect(source.as_uri() + '?mode=ro', uri=True, timeout=30)) as conn:
+                marks=','.join('?' for _ in symbols)
+                failed_symbols=[row[0] for row in conn.execute(
+                    f'SELECT symbol FROM ingest_log WHERE id IN (SELECT MAX(id) FROM ingest_log '
+                    f'WHERE id > ? AND symbol IN ({marks}) GROUP BY symbol) AND status != ?',
+                    [previous_id,*symbols,'ok'])]
             report("Mã       Ngày cuối        Số dòng OHLC")
             for symbol in symbols:
                 last, count = after.get(symbol, (None, 0))
@@ -176,6 +199,8 @@ def run_update(root, db_path, runner=subprocess.run):
             report("Trên dashboard: Đọc lại SQLite, rồi chọn ngày quét mới.")
             payload.update(state='failed' if result.returncode else 'finished',
                 finished_at=datetime.now(VN).isoformat(),returncode=int(result.returncode),
+                failure_stage='ingest' if result.returncode else None,
+                failed_symbols=failed_symbols,
                 latest_closed_dates={symbol:after.get(symbol,(None,0))[0] for symbol in symbols},
                 advanced_symbols=int(advanced),target_weekday=closed_weekday(),
                 freshness='weekday_candidate_reached' if all(after.get(symbol,(None,0))[0] is not None and after[symbol][0][:10]>=closed_weekday() for symbol in symbols) else 'unconfirmed',
@@ -184,6 +209,10 @@ def run_update(root, db_path, runner=subprocess.run):
             return result.returncode
         except Exception as exc:
             payload.update(state='failed',finished_at=datetime.now(VN).isoformat(),exception_type=type(exc).__name__)
+            # Ngoại lệ trước/sau tiến trình con trước đây không có trong file log.
+            # Ghi traceback tại nơi người vận hành được hướng dẫn mở để chẩn đoán.
+            traceback.print_exc(file=log)
+            log.flush()
             write_update_status(root,payload)
             raise
 

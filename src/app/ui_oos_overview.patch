@@ -1,0 +1,118 @@
+diff --git a/src/app/signal_workspace.py b/src/app/signal_workspace.py
+index 042c5e7..04b25ea 100644
+--- a/src/app/signal_workspace.py
++++ b/src/app/signal_workspace.py
+@@ -265,10 +265,79 @@ def render_research_reading(summary,key_prefix='research'):
+     return row
+ 
+ 
++def _pct(value,digits=1):
++    return 'chưa đủ dữ liệu' if value is None or pd.isna(value) else number(float(value)*100,digits)+'%'
++
++
++def render_oos_kpis(summary,q3,family):
++    """Bốn con số đầu trang: người xem biết ngay kết luận trước khi đọc chi tiết."""
++    directed=summary[summary.bias!='neutral']
++    p=pd.to_numeric(pd.concat([directed[c] for c in ('all_p','trend_p') if c in directed]),errors='coerce').dropna()
++    q=pd.to_numeric(pd.concat([directed[c] for c in ('all_q_fixed','trend_q_fixed') if c in directed]),errors='coerce').dropna()
++    overall=q3[q3.setup=='all']
++    st.markdown('**Đọc nhanh:** xem bốn con số tổng quan, tìm ô có dấu † trên bản đồ nhiệt, rồi chọn một mẫu hình ở phần chi tiết.')
++    cols=st.columns(4)
++    cols[0].metric('Phép kiểm định hợp lệ',f'{len(p)} / {family}',help='Họ kiểm định định trước. Chỉ ô có ít nhất 30 nhãn, 20 ngày tín hiệu và 10 khối lịch ở cả train lẫn test mới kiểm định được.')
++    cols[1].metric('Vượt ngưỡng sau hiệu chỉnh',str(int((q<.05).sum())),help='Số giả thuyết đạt q < 0,05 theo hiệu chỉnh Benjamini–Yekutieli. 0 nghĩa là chưa đủ bằng chứng mẫu hình dự báo tốt hơn mức nền.')
++    cols[2].metric('p thô nhỏ nhất',number(p.min(),3) if len(p) else 'Chưa đủ dữ liệu',help='Chưa hiệu chỉnh cho việc thử nhiều giả thuyết, nên dễ gây hiểu nhầm nếu đọc riêng.')
++    if not overall.empty:
++        score=overall.iloc[0]
++        cols[3].metric('Sai số dự báo Sao mai/Sao hôm so với nền',_pct(score.get('brier_skill'),2),help='Điểm Brier của mô hình so với mô hình nền một xác suất chung. Âm nghĩa là chưa tốt hơn nền; xem khoảng tin cậy bên dưới.')
++
++
++def render_oos_heatmap(summary,fee):
++    """Bản đồ nhiệt 14 mẫu hình × kỳ hạn: chênh lệch so với mức nền, đã đổi dấu theo hướng lý thuyết."""
++    sel=summary[(summary.bias!='neutral')&(summary.fee_bps==fee)]
++    if sel.empty:return
++    names=list(dict.fromkeys(sel['Mẫu hình']));horizons=sorted(int(h) for h in sel['Số phiên'].unique())
++    z,text,hover=[],[],[]
++    for name in names:
++        zr,tr,hr=[],[],[]
++        for h in horizons:
++            r=sel[(sel['Mẫu hình']==name)&(sel['Số phiên']==h)]
++            if r.empty or int(r.iloc[0]['Đủ dữ liệu'])<30 or pd.isna(r.iloc[0].get('all_mean')):
++                zr.append(None);tr.append('—');hr.append(f'{name}, {h} phiên: dưới 30 nhãn, chỉ có trong bảng chi tiết');continue
++            r=r.iloc[0];value=float(r['all_mean'])*100;tested=pd.notna(r.get('all_p'))
++            mark='°' if not tested else '†' if r['all_p']<.05 else ''
++            zr.append(max(-3,min(3,value)));tr.append(number(value,2)+mark)
++            detail=f"{name}, {h} phiên: {number(value,2)} điểm %, {int(r['Đủ dữ liệu'])} nhãn"
++            if tested:detail+=f", p {number(r['all_p'],3)}, q {number(r.get('all_q_fixed'),2)}"
++            else:detail+=', chỉ mô tả (không đủ điều kiện kiểm định)'
++            hr.append(detail)
++        z.append(zr);text.append(tr);hover.append(hr)
++    fig=go.Figure(go.Heatmap(z=z,x=[f'{h} phiên' for h in horizons],y=names,text=text,texttemplate='%{text}',customdata=hover,
++        hovertemplate='%{customdata}<extra></extra>',zmin=-3,zmax=3,zmid=0,xgap=2,ygap=2,
++        colorscale=[[0,'#e8833a'],[.5,'#ffffff'],[1,'#3b6fd8']],colorbar={'title':'điểm %','thickness':12}))
++    fig.update_layout(height=70+30*len(names),template='plotly_white',font={'family':'Inter'},margin={'t':10,'b':10,'l':10,'r':10},
++        yaxis={'autorange':'reversed'},xaxis={'side':'top'})
++    st.markdown('**Chênh lệch so với mức nền sau tín hiệu (điểm phần trăm)**')
++    st.plotly_chart(fig,width='stretch',key='oos_heatmap')
++    q=pd.to_numeric(pd.concat([sel[c] for c in ('all_q_fixed','trend_q_fixed') if c in sel]),errors='coerce').dropna()
++    st.caption('Xanh: giá đi theo chiều lý thuyết nhiều hơn mức nền; cam: ngược chiều. Màu chỉ mô tả độ lớn, không phải khuyến nghị. † p < 0,05 chưa hiệu chỉnh; ° chỉ mô tả (không đủ điều kiện kiểm định); — dưới 30 nhãn. '
++        +('Sau hiệu chỉnh nhiều kiểm định, không ô nào vượt ngưỡng q < 0,05.' if int((q<.05).sum())==0 else f'{int((q<.05).sum())} giả thuyết vượt ngưỡng q < 0,05; xem bảng chi tiết.'))
++
++
++def render_q3_cards(q3):
++    """Q3: dự báo cố định từ train so với tần suất quan sát ở test."""
++    st.markdown('**Cảnh báo Sao mai/Sao hôm: dự báo từ train có sát phần test không?**')
++    singles=q3[q3.setup!='all']
++    cols=st.columns(max(1,len(singles)))
++    for col,r in zip(cols,singles.itertuples(index=False)):
++        col.metric(f'{r.name_vi}: hoàn thành ở test',_pct(r.test_probability),f'dự báo từ train {_pct(r.forecast_probability)} · {r.n_test_completed}/{r.n_test_evaluated} cảnh báo',delta_color='off')
++    overall=q3[q3.setup=='all']
++    if not overall.empty:
++        score=overall.iloc[0];low=score.get('brier_gain_low');high=score.get('brier_gain_high')
++        if pd.notna(low) and pd.notna(high):
++            st.write(f"Khoảng tin cậy khối 95% cho cải thiện Brier chung: {number(low,4)} đến {number(high,4)} (dương là giảm sai số).")
++            if low<=0<=high:st.caption('Khoảng này chứa 0: chưa đủ bằng chứng rằng sai số dự báo nhỏ hơn mô hình nền.')
++    st.caption('Đây là dự báo hoàn thành mẫu hình ba nến, không phải xác suất sinh lời. Brier và log loss càng thấp càng tốt; mô hình nền dùng một xác suất chung chỉ ước lượng bằng train.')
++
++
++
+ def render_oos_results(frames,asof,issues,folder=None):
+     """Đọc bảng holdout đã chạy bằng CLI; bộ lọc UI không fit lại mô hình."""
+     folder=Path(folder) if folder is not None else Path(__file__).resolve().parents[2]/'report/oos_verified'
+-    with st.expander('Đánh giá ngoài mẫu · train trước, test sau'):
++    with st.expander('Đánh giá ngoài mẫu · train trước, test sau',expanded=True):
+         manifest_path=folder/'manifest.json'
+         if not manifest_path.exists():
+             st.info('Chưa có bộ kết quả ngoài mẫu phiên bản kiểm định hai mẫu tại report/oos_verified. Giữ bộ cũ để đối chiếu; chạy lệnh bên dưới rồi đọc lại trang.')
+@@ -302,8 +371,12 @@ def render_oos_results(frames,asof,issues,folder=None):
+         st.caption(f"Rổ {len(manifest['universe'])} mã cố định, không phụ thuộc nhóm mã đang chọn trên UI. Ngưỡng và mức nền được khóa trước phần test. Đây là phân chia theo thời gian hồi cứu vì lịch sử đã từng được khám phá, không phải một tập chưa ai từng xem.")
+         if pd.Timestamp(asof)>end:
+             st.caption('Đây là kết quả đến ngày chốt trên, chưa gồm các phiên mới hơn. Chạy lại cùng protocol để nối thêm phần test nếu dữ liệu train không đổi.')
++        render_oos_kpis(summary,q3,int(protocol['primary_family']))
+         fees=sorted(int(x) for x in summary.fee_bps.unique())
+         fee=st.selectbox('Phí giả định trong đánh giá ngoài mẫu',fees,format_func=lambda x:f'{x} bps hai chiều ({number(x/100)}%)',key='oos_fee')
++        render_oos_heatmap(summary,fee)
++        render_q3_cards(q3)
++        st.markdown('#### Đọc chi tiết một mẫu hình')
+         row=render_research_reading(summary[summary.fee_bps==fee],key_prefix='oos')
+         if row.bias=='neutral':
+             st.info('Mẫu hình trung tính có thống kê mô tả, không bị gán giả thuyết tăng/giảm để kiểm định.')
+@@ -314,19 +387,6 @@ def render_oos_results(frames,asof,issues,folder=None):
+             elif min(finite)<.05:
+                 st.write('Có tương phản đạt q BY < 0,05 trong phần test. Xem đúng mức nền ở bảng chi tiết; kết quả chưa tự chứng minh một chiến lược có lãi.')
+             else:st.write('Chưa có bằng chứng đủ mạnh về chênh lệch đúng hướng theo chuẩn BY 5% cho lựa chọn này; không đồng nghĩa hiệu ứng bằng 0.')
+-        st.markdown('**Sao mai / Sao hôm: xác suất ước lượng trước có phù hợp phần test?**')
+-        for r in q3[q3.setup!='all'].itertuples(index=False):
+-            forecast='chưa đủ dữ liệu' if pd.isna(r.forecast_probability) else number(r.forecast_probability*100)+'%'
+-            observed='chưa đủ dữ liệu' if pd.isna(r.test_probability) else number(r.test_probability*100)+'%'
+-            st.write(f'{r.name_vi}: dự báo cố định từ train {forecast}; phần test có {r.n_test_completed}/{r.n_test_evaluated} lần hoàn thành ({observed}).')
+-        overall=q3[q3.setup=='all']
+-        if not overall.empty:
+-            score=overall.iloc[0]
+-            low=score.get('brier_gain_low');high=score.get('brier_gain_high')
+-            if pd.notna(low) and pd.notna(high):
+-                st.write(f"Khoảng tin cậy khối 95% cho cải thiện Brier chung: {number(low,6)} đến {number(high,6)} (dương là giảm sai số).")
+-                if low<=0<=high:st.caption('Khoảng này chứa 0: chưa đủ bằng chứng rằng sai số dự báo nhỏ hơn mô hình nền.')
+-        st.caption('Đây là dự báo hoàn thành mẫu hình ba nến, không phải xác suất sinh lời. Brier và log loss càng thấp càng tốt; mô hình nền dùng một xác suất chung chỉ ước lượng bằng train.')
+         with st.expander('Chi tiết kiểm định và điểm dự báo ngoài mẫu'):
+             st.dataframe(summary,hide_index=True,width='stretch')
+             st.dataframe(q3,hide_index=True,width='stretch')

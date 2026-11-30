@@ -97,6 +97,118 @@ def sqlite_signature(path):
     return tuple(file_signature(item) for item in (Path(path),Path(str(path)+'-wal')))
 
 
+def update_failure_help(text, stage=""):
+    """Diễn giải lỗi bằng thông báo cố định; không đưa token/nội dung log lên web."""
+    text = text.casefold()
+    rules = [
+        (("thiếu biến môi trường", "missing credentials", "your_api_key_here", "your_api_secret_here"),
+         "Thiếu thông tin SSI hợp lệ.", "Điền SSI_API_KEY và SSI_API_SECRET trong .env ở thư mục dự án, rồi chạy lại lệnh cập nhật."),
+        (("http 401", "http 403", "401 client error", "403 client error", "unauthorized", "forbidden"),
+         "SSI từ chối xác thực hoặc quyền truy cập.", "Kiểm tra hiệu lực khóa và quyền đọc dữ liệu trên SSI Developer Portal."),
+        (("http 429", "429 client error", "429 tại", "giới hạn tần suất"),
+         "SSI đang giới hạn tần suất gọi API.", "Chờ một lúc rồi thử lại; kiểm tra để chỉ có một lịch cập nhật đang chạy."),
+        (("connectionerror", "connecttimeout", "readtimeout", "timed out", "name resolution", "sslerror", "proxyerror"),
+         "Không kết nối được đến SSI hoặc yêu cầu bị quá thời gian.", "Kiểm tra Internet, proxy và kết nối HTTPS tới api.ssi.com.vn trên máy đang nạp dữ liệu."),
+        (("refreshsafetyerror", "giữ nguyên dữ liệu cũ"),
+         "Dữ liệu SSI trả về chưa vượt kiểm tra an toàn; lịch sử cũ được giữ lại.", "Xem các mã lỗi ở tab Chất lượng và nhật ký nạp. Không xóa DB hoặc bỏ chốt an toàn để ép cập nhật."),
+        (("database is locked", "database is busy"),
+         "SQLite đang bị một tiến trình khác giữ khóa.", "Chờ lần nạp hiện tại kết thúc, đóng công cụ đang ghi DB rồi thử lại."),
+        (("permissionerror", "access is denied", "permission denied", "winerror 5", "winerror 32"),
+         "Không có quyền ghi hoặc một tệp đang bị tiến trình khác giữ.", "Kiểm tra quyền ghi storage và report/update_logs; đóng công cụ đang giữ tệp rồi thử lại."),
+        (("modulenotfounderror", "no module named"),
+         "Tiến trình cập nhật đang thiếu thư viện hoặc dùng sai môi trường Python.", "Chạy bằng .venv/Scripts/python.exe của dự án và cài dự án bằng python -m pip install -e ."),
+        (("filenotfounderror", "không tìm thấy db", "không có db"),
+         "Không tìm thấy tệp cần cho lần nạp.", "Kiểm tra đường dẫn DB, thư mục dự án và đường dẫn của lịch cập nhật."),
+    ]
+    for patterns, reason, action in rules:
+        if any(pattern in text for pattern in patterns):
+            return reason, action
+    if stage == "backup":
+        return "Lần nạp dừng ở bước sao lưu SQLite.", "Kiểm tra dung lượng, quyền ghi storage/backups và tính toàn vẹn của DB nguồn."
+    return "Nhật ký chưa đủ thông tin để xác định lỗi SSI cụ thể.", "Chạy lại script cập nhật để ghi nguyên nhân và trạng thái mới; xem file nhật ký được chỉ ra bên dưới."
+
+
+def read_update_status(path, logs, symbols):
+    """Đọc metadata của đúng DB và đối chiếu lần nạp trực tiếp mới hơn."""
+    status_file = ROOT / "report/update_logs/latest_status.json"
+    if not status_file.is_file():
+        return None
+    try:
+        status = json.loads(status_file.read_text(encoding="utf-8-sig"))
+        if not isinstance(status, dict):
+            raise ValueError("Trạng thái phải là một object JSON")
+        saved_path = status.get("db_path")
+        if not isinstance(saved_path, str) or not saved_path:
+            raise ValueError("Thiếu đường dẫn DB trong trạng thái")
+        if os.path.normcase(str(source_path(saved_path))) != os.path.normcase(str(Path(path).resolve())):
+            return None
+        if status.get("state") == "failed" and not logs.empty:
+            def local_time(value):
+                try:
+                    value = pd.Timestamp(value)
+                    return value if pd.isna(value) else value.tz_localize(db.VN) if value.tzinfo is None else value.tz_convert(db.VN)
+                except (ValueError, TypeError):
+                    return pd.NaT
+            end = local_time(status.get("finished_at") or status.get("started_at"))
+            if not pd.isna(end):
+                recent = logs.set_index("symbol").reindex(symbols)
+                newer = recent.run_at.map(local_time).map(lambda value: False if pd.isna(value) else value > end)
+                if (len(symbols) and recent.status.eq("ok").all()
+                        and pd.to_numeric(recent.n_ohlc, errors="coerce").gt(0).all()
+                        and pd.to_numeric(recent.n_errors, errors="coerce").eq(0).all()
+                        and newer.all()):
+                    return {**status, "state": "superseded"}
+        if status.get("state") == "failed":
+            evidence = [str(status.get("exception_type", ""))]
+            # Không đọc một đường dẫn tùy ý từ JSON; chỉ đọc log trong thư mục vận hành.
+            log_value = status.get("log_path")
+            if isinstance(log_value, str) and log_value:
+                log_path = source_path(log_value)
+                if log_path.is_relative_to((ROOT / "report/update_logs").resolve()) and log_path.is_file():
+                    try:
+                        with log_path.open("rb") as handle:
+                            handle.seek(max(0, log_path.stat().st_size - 131072))
+                            evidence.append(handle.read().decode("utf-8-sig", errors="replace"))
+                    except OSError:
+                        pass  # Thiếu quyền đọc log không làm mất trạng thái nạp thất bại.
+            failed = logs[logs.status.eq("failed")] if not logs.empty else logs
+            if not failed.empty:
+                evidence.extend(failed.message.fillna("").astype(str))
+            status = {**status, "help": update_failure_help("\n".join(evidence), status.get("failure_stage", ""))}
+        return status
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return {"state": "unreadable"}
+
+
+def render_update_status(status, stored_last):
+    if not status:
+        return
+    state = status.get("state")
+    if state == "failed":
+        reason, action = status["help"]
+        st.warning(f"Lần nạp SSI gần nhất thất bại. {reason} DB hiện có dữ liệu đến {stored_last:%d/%m/%Y}.")
+        with st.expander("Chi tiết cập nhật dữ liệu"):
+            st.write(action)
+            st.caption("Thời điểm: " + str(status.get("finished_at") or status.get("started_at") or "Chưa ghi nhận"))
+            if status.get("returncode") is not None:
+                st.caption("Mã thoát: " + str(status["returncode"]))
+            if status.get("failed_symbols"):
+                st.caption("Mã nạp lỗi: " + ", ".join(map(str, status["failed_symbols"])))
+            log_value = status.get("log_path")
+            if isinstance(log_value, str) and log_value:
+                st.caption("Nhật ký: report/update_logs/" + Path(log_value.replace("\\", "/")).name)
+            st.code('.\\.venv\\Scripts\\python.exe scripts/data/update_data.py --db storage/radar.db', language="powershell")
+            st.caption('“Đọc lại SQLite” chỉ đọc DB; lệnh trên mới gọi SSI. Nếu chạy trên máy chủ, thực hiện lệnh bằng Python của máy chủ đó.')
+    elif state == "superseded":
+        st.caption("Đã có lần nạp thành công cho toàn bộ nhóm mã sau bản ghi lỗi cũ.")
+    elif state == "running":
+        st.caption("Trạng thái ghi nhận gần nhất: bắt đầu nạp " + str(status.get("started_at", "")) + "; chưa ghi nhận hoàn tất.")
+    elif state == "unreadable":
+        st.caption("Không đọc được trạng thái cập nhật; có thể đối chiếu log trong report/update_logs.")
+    elif status.get("freshness") == "unconfirmed":
+        st.caption("Lần nạp đã kết thúc nhưng chưa xác nhận đủ mốc ngày thường đã đóng. Kiểm tra từng mã và lịch nghỉ.")
+
+
 @st.fragment(run_every=60)
 def monitor_sqlite(path,signature,status_signature,track_status=True):
     if sqlite_signature(path)!=signature or (track_status and file_signature(ROOT/'report/update_logs/latest_status.json')!=status_signature):
@@ -127,7 +239,8 @@ def main():
                 st.caption("Phiên đã đóng gần nhất đã lưu. Giá được nạp theo lịch cập nhật SSI.")
         path = source_path(entered)
         is_demo = path == source_path(SOURCE_FILES["demo"])
-        if st.button('Đọc lại SQLite', width='stretch', key='reload_sqlite', icon=':material/refresh:'):
+        if st.button('Đọc lại SQLite', width='stretch', key='reload_sqlite', icon=':material/refresh:',
+                     help='Đọc lại dữ liệu đã lưu; không gọi SSI. Nạp phiên mới bằng script cập nhật hoặc lịch tự động.'):
             read_data.clear()
             analyze.clear()
     try:
@@ -173,19 +286,8 @@ def main():
     with st.sidebar:
         st.caption(f"{'Demo báo cáo' if is_demo else SOURCE_LABELS[mode]} · Dữ liệu đến {stored_last:%d/%m/%Y}")
         monitor_sqlite(str(path),signature,file_signature(ROOT/'report/update_logs/latest_status.json'),track_status=not is_demo)
-        status_file=ROOT/'report/update_logs/latest_status.json'
-        if status_file.exists():
-            try:
-                status=json.loads(status_file.read_text(encoding='utf-8'))
-                same_db=os.path.normcase(str(Path(status.get('db_path','')).resolve()))==os.path.normcase(identity)
-                if same_db and status.get('state')=='failed':
-                    st.warning('Lần cập nhật gần nhất thất bại. Xem log trong report/update_logs; dữ liệu đang hiển thị có thể là bản cũ.')
-                elif same_db and status.get('state')=='running':
-                    st.caption('Trạng thái ghi nhận gần nhất: bắt đầu nạp '+status.get('started_at','')+'; chưa ghi nhận hoàn tất.')
-                elif same_db and status.get('freshness')=='unconfirmed':
-                    st.caption('Lần nạp đã kết thúc nhưng chưa xác nhận đủ mốc ngày thường đã đóng. Kiểm tra từng mã và lịch nghỉ.')
-            except (OSError,ValueError,TypeError):
-                st.caption('Không đọc được trạng thái cập nhật; có thể đối chiếu log trong report/update_logs.')
+        if not is_demo:
+            render_update_status(read_update_status(path, logs, universe), stored_last)
         if st.button('Về phiên gần nhất',key='latest_session',width='stretch'):
             st.session_state['asof']=last.date()
         asof = pd.Timestamp(st.date_input("Ngày quét", last.date(), min_value=first.date(), max_value=last.date(), key="asof"))
