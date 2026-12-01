@@ -1,0 +1,670 @@
+{
+  "commit": "1c9ab6c1c0b98e0d75ce3b2efe0ee6f2f8e76ad0",
+  "report_file_sha256": "d9100077e6d3cf1fb39c4a624556a809c874f1fe1e53f7b11ee18397951b9c4d",
+  "cutoff": "2026-11-27",
+  "checks": 143,
+  "errors": [],
+  "details": [
+    {
+      "check": "table17:Doji",
+      "ok": true
+    },
+    {
+      "check": "table17:Doji chuồn chuồn",
+      "ok": true
+    },
+    {
+      "check": "table17:Doji bia mộ",
+      "ok": true
+    },
+    {
+      "check": "table17:Doji chân dài",
+      "ok": true
+    },
+    {
+      "check": "table17:Marubozu tăng",
+      "ok": true
+    },
+    {
+      "check": "table17:Marubozu giảm",
+      "ok": true
+    },
+    {
+      "check": "table17:Con quay",
+      "ok": true
+    },
+    {
+      "check": "table17:Búa (Hammer)",
+      "ok": true
+    },
+    {
+      "check": "table17:Búa ngược",
+      "ok": true
+    },
+    {
+      "check": "table17:Người treo cổ (Hanging man)",
+      "ok": true
+    },
+    {
+      "check": "table17:Sao băng (Shooting star)",
+      "ok": true
+    },
+    {
+      "check": "table17:Bao trùm tăng",
+      "ok": true
+    },
+    {
+      "check": "table17:Bao trùm giảm",
+      "ok": true
+    },
+    {
+      "check": "table17:Xuyên thấu (Piercing)",
+      "ok": true
+    },
+    {
+      "check": "table17:Mây đen che phủ",
+      "ok": true
+    },
+    {
+      "check": "table17:Harami tăng",
+      "ok": true
+    },
+    {
+      "check": "table17:Harami giảm",
+      "ok": true
+    },
+    {
+      "check": "table17:Sao mai (Morning star)",
+      "ok": true
+    },
+    {
+      "check": "table17:Sao hôm (Evening star)",
+      "ok": true
+    },
+    {
+      "check": "table17:total",
+      "ok": true
+    },
+    {
+      "check": "table11:Marubozu tăng:1",
+      "ok": true,
+      "reported": "0,466",
+      "csv_percentage_points": 0.4663670313432482
+    },
+    {
+      "check": "table11:insufficient_marker:Marubozu tăng:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Marubozu tăng:3",
+      "ok": true,
+      "reported": "0,999",
+      "csv_percentage_points": 0.9988798431582693
+    },
+    {
+      "check": "table11:insufficient_marker:Marubozu tăng:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Marubozu tăng:5",
+      "ok": true,
+      "reported": "1,159",
+      "csv_percentage_points": 1.159273612598482
+    },
+    {
+      "check": "table11:insufficient_marker:Marubozu tăng:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Marubozu giảm:1",
+      "ok": true,
+      "reported": "0,157",
+      "csv_percentage_points": 0.1569445018343543
+    },
+    {
+      "check": "table11:insufficient_marker:Marubozu giảm:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Marubozu giảm:3",
+      "ok": true,
+      "reported": "-0,066",
+      "csv_percentage_points": -0.06562341784086444
+    },
+    {
+      "check": "table11:insufficient_marker:Marubozu giảm:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Marubozu giảm:5",
+      "ok": true,
+      "reported": "0,051",
+      "csv_percentage_points": 0.05070100850979571
+    },
+    {
+      "check": "table11:insufficient_marker:Marubozu giảm:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Búa (Hammer):1",
+      "ok": true,
+      "reported": "-0,030",
+      "csv_percentage_points": -0.029773338013916722
+    },
+    {
+      "check": "table11:insufficient_marker:Búa (Hammer):1",
+      "ok": true
+    },
+    {
+      "check": "table11:Búa (Hammer):3",
+      "ok": true,
+      "reported": "-0,380",
+      "csv_percentage_points": -0.3799425838565461
+    },
+    {
+      "check": "table11:insufficient_marker:Búa (Hammer):3",
+      "ok": true
+    },
+    {
+      "check": "table11:Búa (Hammer):5",
+      "ok": true,
+      "reported": "-0,212",
+      "csv_percentage_points": -0.21158576733837178
+    },
+    {
+      "check": "table11:insufficient_marker:Búa (Hammer):5",
+      "ok": true
+    },
+    {
+      "check": "table11:Búa ngược:1",
+      "ok": true,
+      "reported": "0,214",
+      "csv_percentage_points": 0.21446459086658498
+    },
+    {
+      "check": "table11:insufficient_marker:Búa ngược:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Búa ngược:3",
+      "ok": true,
+      "reported": "-0,150",
+      "csv_percentage_points": -0.14957414275649747
+    },
+    {
+      "check": "table11:insufficient_marker:Búa ngược:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Búa ngược:5",
+      "ok": true,
+      "reported": "0,252",
+      "csv_percentage_points": 0.25196703812958515
+    },
+    {
+      "check": "table11:insufficient_marker:Búa ngược:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Người treo cổ (Hanging man):1",
+      "ok": true,
+      "reported": "0,177",
+      "csv_percentage_points": 0.1765284004141928
+    },
+    {
+      "check": "table11:insufficient_marker:Người treo cổ (Hanging man):1",
+      "ok": true
+    },
+    {
+      "check": "table11:Người treo cổ (Hanging man):3",
+      "ok": true,
+      "reported": "0,581",
+      "csv_percentage_points": 0.5811327101790232
+    },
+    {
+      "check": "table11:insufficient_marker:Người treo cổ (Hanging man):3",
+      "ok": true
+    },
+    {
+      "check": "table11:Người treo cổ (Hanging man):5",
+      "ok": true,
+      "reported": "0,098",
+      "csv_percentage_points": 0.09803590254789035
+    },
+    {
+      "check": "table11:insufficient_marker:Người treo cổ (Hanging man):5",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao băng (Shooting star):1",
+      "ok": true,
+      "reported": "0,496",
+      "csv_percentage_points": 0.4958961908175314
+    },
+    {
+      "check": "table11:insufficient_marker:Sao băng (Shooting star):1",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao băng (Shooting star):3",
+      "ok": true,
+      "reported": "0,775",
+      "csv_percentage_points": 0.7754813054835638
+    },
+    {
+      "check": "table11:insufficient_marker:Sao băng (Shooting star):3",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao băng (Shooting star):5",
+      "ok": true,
+      "reported": "-0,409",
+      "csv_percentage_points": -0.4085973821791032
+    },
+    {
+      "check": "table11:insufficient_marker:Sao băng (Shooting star):5",
+      "ok": true
+    },
+    {
+      "check": "table11:Bao trùm tăng:1",
+      "ok": true,
+      "reported": "0,107",
+      "csv_percentage_points": 0.10704925828329355
+    },
+    {
+      "check": "table11:insufficient_marker:Bao trùm tăng:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Bao trùm tăng:3",
+      "ok": true,
+      "reported": "-0,005",
+      "csv_percentage_points": -0.005214086837352803
+    },
+    {
+      "check": "table11:insufficient_marker:Bao trùm tăng:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Bao trùm tăng:5",
+      "ok": true,
+      "reported": "0,643",
+      "csv_percentage_points": 0.6429459764096501
+    },
+    {
+      "check": "table11:insufficient_marker:Bao trùm tăng:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Bao trùm giảm:1",
+      "ok": true,
+      "reported": "-0,337",
+      "csv_percentage_points": -0.33730656486796073
+    },
+    {
+      "check": "table11:insufficient_marker:Bao trùm giảm:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Bao trùm giảm:3",
+      "ok": true,
+      "reported": "-0,327",
+      "csv_percentage_points": -0.32681016166573473
+    },
+    {
+      "check": "table11:insufficient_marker:Bao trùm giảm:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Bao trùm giảm:5",
+      "ok": true,
+      "reported": "-0,266",
+      "csv_percentage_points": -0.2655106851927042
+    },
+    {
+      "check": "table11:insufficient_marker:Bao trùm giảm:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Xuyên thấu (Piercing):1",
+      "ok": true,
+      "reported": "-0,050†",
+      "csv_percentage_points": -0.04965004993826164
+    },
+    {
+      "check": "table11:insufficient_marker:Xuyên thấu (Piercing):1",
+      "ok": true
+    },
+    {
+      "check": "table11:Xuyên thấu (Piercing):3",
+      "ok": true,
+      "reported": "-1,966†",
+      "csv_percentage_points": -1.9664551695646657
+    },
+    {
+      "check": "table11:insufficient_marker:Xuyên thấu (Piercing):3",
+      "ok": true
+    },
+    {
+      "check": "table11:Xuyên thấu (Piercing):5",
+      "ok": true,
+      "reported": "0,780†",
+      "csv_percentage_points": 0.7798397367415631
+    },
+    {
+      "check": "table11:insufficient_marker:Xuyên thấu (Piercing):5",
+      "ok": true
+    },
+    {
+      "check": "table11:Mây đen che phủ:1",
+      "ok": true,
+      "reported": "0,641†",
+      "csv_percentage_points": 0.640757813078722
+    },
+    {
+      "check": "table11:insufficient_marker:Mây đen che phủ:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Mây đen che phủ:3",
+      "ok": true,
+      "reported": "-0,493†",
+      "csv_percentage_points": -0.4932004244317875
+    },
+    {
+      "check": "table11:insufficient_marker:Mây đen che phủ:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Mây đen che phủ:5",
+      "ok": true,
+      "reported": "-2,394†",
+      "csv_percentage_points": -2.3935196686984805
+    },
+    {
+      "check": "table11:insufficient_marker:Mây đen che phủ:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Harami tăng:1",
+      "ok": true,
+      "reported": "0,608",
+      "csv_percentage_points": 0.6075005696185157
+    },
+    {
+      "check": "table11:insufficient_marker:Harami tăng:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Harami tăng:3",
+      "ok": true,
+      "reported": "-0,056",
+      "csv_percentage_points": -0.05568302862654416
+    },
+    {
+      "check": "table11:insufficient_marker:Harami tăng:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Harami tăng:5",
+      "ok": true,
+      "reported": "0,565",
+      "csv_percentage_points": 0.5654761755821777
+    },
+    {
+      "check": "table11:insufficient_marker:Harami tăng:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Harami giảm:1",
+      "ok": true,
+      "reported": "0,762†",
+      "csv_percentage_points": 0.762473041907848
+    },
+    {
+      "check": "table11:insufficient_marker:Harami giảm:1",
+      "ok": true
+    },
+    {
+      "check": "table11:Harami giảm:3",
+      "ok": true,
+      "reported": "-0,118†",
+      "csv_percentage_points": -0.11809261955810937
+    },
+    {
+      "check": "table11:insufficient_marker:Harami giảm:3",
+      "ok": true
+    },
+    {
+      "check": "table11:Harami giảm:5",
+      "ok": true,
+      "reported": "-1,427†",
+      "csv_percentage_points": -1.427320423606184
+    },
+    {
+      "check": "table11:insufficient_marker:Harami giảm:5",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao mai (Morning star):1",
+      "ok": true,
+      "reported": "-1,452†",
+      "csv_percentage_points": -1.4518148383451874
+    },
+    {
+      "check": "table11:insufficient_marker:Sao mai (Morning star):1",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao mai (Morning star):3",
+      "ok": true,
+      "reported": "-0,545†",
+      "csv_percentage_points": -0.5449014775426129
+    },
+    {
+      "check": "table11:insufficient_marker:Sao mai (Morning star):3",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao mai (Morning star):5",
+      "ok": true,
+      "reported": "6,451†",
+      "csv_percentage_points": 6.451455064510083
+    },
+    {
+      "check": "table11:insufficient_marker:Sao mai (Morning star):5",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao hôm (Evening star):1",
+      "ok": true,
+      "reported": "-0,041†",
+      "csv_percentage_points": -0.0411393509633358
+    },
+    {
+      "check": "table11:insufficient_marker:Sao hôm (Evening star):1",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao hôm (Evening star):3",
+      "ok": true,
+      "reported": "1,592†",
+      "csv_percentage_points": 1.5923873017884445
+    },
+    {
+      "check": "table11:insufficient_marker:Sao hôm (Evening star):3",
+      "ok": true
+    },
+    {
+      "check": "table11:Sao hôm (Evening star):5",
+      "ok": true,
+      "reported": "1,080†",
+      "csv_percentage_points": 1.0795696270719886
+    },
+    {
+      "check": "table11:insufficient_marker:Sao hôm (Evening star):5",
+      "ok": true
+    },
+    {
+      "check": "table12:effect:Marubozu tăng",
+      "ok": true
+    },
+    {
+      "check": "table12:CI:Marubozu tăng",
+      "ok": true
+    },
+    {
+      "check": "table12:p_q:Marubozu tăng",
+      "ok": true
+    },
+    {
+      "check": "table12:effect:Sao băng (Shooting star)",
+      "ok": true
+    },
+    {
+      "check": "table12:CI:Sao băng (Shooting star)",
+      "ok": true
+    },
+    {
+      "check": "table12:p_q:Sao băng (Shooting star)",
+      "ok": true
+    },
+    {
+      "check": "table9:full_counts:Sao mai",
+      "ok": true
+    },
+    {
+      "check": "table9:test_counts:Sao mai",
+      "ok": true
+    },
+    {
+      "check": "table9:probability:Sao mai",
+      "ok": true
+    },
+    {
+      "check": "table9:forecast:Sao mai",
+      "ok": true
+    },
+    {
+      "check": "table9:full_counts:Sao hôm",
+      "ok": true
+    },
+    {
+      "check": "table9:test_counts:Sao hôm",
+      "ok": true
+    },
+    {
+      "check": "table9:probability:Sao hôm",
+      "ok": true
+    },
+    {
+      "check": "table9:forecast:Sao hôm",
+      "ok": true
+    },
+    {
+      "check": "table10:Brier",
+      "ok": true
+    },
+    {
+      "check": "table10:Brier_p",
+      "ok": true
+    },
+    {
+      "check": "table10:logloss",
+      "ok": true
+    },
+    {
+      "check": "Q2:valid_108",
+      "ok": true
+    },
+    {
+      "check": "Q2:min_q_1",
+      "ok": true
+    },
+    {
+      "check": "Q2:labels_train_test",
+      "ok": true
+    },
+    {
+      "check": "table13:1",
+      "ok": true
+    },
+    {
+      "check": "table13:3",
+      "ok": true
+    },
+    {
+      "check": "table13:5",
+      "ok": true
+    },
+    {
+      "check": "table19:default",
+      "ok": true
+    },
+    {
+      "check": "table19:doji_k=0.05",
+      "ok": true
+    },
+    {
+      "check": "table19:doji_k=0.15",
+      "ok": true
+    },
+    {
+      "check": "table19:trend_t=0.75",
+      "ok": true
+    },
+    {
+      "check": "table19:trend_t=1.25",
+      "ok": true
+    },
+    {
+      "check": "table19:avg_window=20",
+      "ok": true
+    },
+    {
+      "check": "table19:strict_gap=True",
+      "ok": true
+    },
+    {
+      "check": "snapshot_fingerprint",
+      "ok": true
+    },
+    {
+      "check": "train_fingerprint",
+      "ok": true
+    },
+    {
+      "check": "sqlite_quick_check",
+      "ok": true
+    },
+    {
+      "check": "demo_ingest_log_removed",
+      "ok": true
+    },
+    {
+      "check": "OHLC_count",
+      "ok": true
+    },
+    {
+      "check": "Q1_replay",
+      "ok": true
+    },
+    {
+      "check": "calendar_1254",
+      "ok": true
+    },
+    {
+      "check": "quality_437_plus_14",
+      "ok": true
+    },
+    {
+      "check": "Q3_replay",
+      "ok": true
+    }
+  ],
+  "snapshot_sha256": "bf9dd05e72bbd2a1a3e071d97435c49b0bbd4ad2957263a51bc67b8b85781192",
+  "training_sha256": "95f3dbb7a291cbf5aca5671e3713fbadcb5e50d28c24f3a225a2d264e8528b7c",
+  "research_bootstrap_rerun": false,
+  "deterministic_Q1_Q3_replayed": true,
+  "uploaded_zip": "Not read: exceeds 32 MiB transfer limit"
+}

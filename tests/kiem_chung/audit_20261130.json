@@ -1,0 +1,34 @@
+{
+  "checked_on": "2026-11-30",
+  "repository": "https://github.com/Kieuhttk/vn30-candlestick-radar",
+  "release_commit": "1c9ab6c1c0b98e0d75ce3b2efe0ee6f2f8e76ad0",
+  "research_reference_commit": "6570a336f7a950a6e72d8a1e0a5051677ba56536",
+  "research_cutoff": "2026-11-27",
+  "numerical_protocol_files_matching": 9,
+  "hash_checks": 270,
+  "report_number_checks": 143,
+  "pytest": {
+    "passed": 250,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "ui_tests": 21,
+    "stdout_seconds": 33.96,
+    "junit_suite_seconds": 33.946,
+    "platform": "Linux",
+    "python": "3.12.14"
+  },
+  "research_bootstrap_rerun": false,
+  "Q1_Q3_deterministic_replay_matches": true,
+  "conclusion": "Research data and reported numerical results match; update release/test provenance and screenshots for current UI.",
+  "limitations": [
+    "Uploaded goi 1.zip exceeds 32 MiB transfer limit and was not inspected.",
+    "No real SSI update was performed; offline tests do not confirm live API credentials or scheduler operation."
+  ],
+  "report_edits_required": [
+    "Sections 1 and 7.5 and Appendix B: distinguish research source 6570a33 from tested delivery release 1c9ab6c, 250 tests.",
+    "Section 6.1: recapture screenshots for current UI, keep Demo cutoff 2026-11-27.",
+    "Section 4.1: replace Retry-After claim with X-RATELIMIT-RESET and exponential fallback, as implemented.",
+    "Table 11 note: prefix the descriptive-only explanation with dagger marker."
+  ]
+}

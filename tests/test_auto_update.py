@@ -139,7 +139,7 @@ def test_status_atomic_replace_retries_transient_windows_sharing_error(tmp_path,
     monkeypatch.setattr(update.time, 'sleep', lambda _: None)
     update.write_update_status(tmp_path, {'state': 'finished'})
     folder = tmp_path/'report/update_logs'
-    assert json.loads((folder/'latest_status.json').read_text())['state'] == 'finished'
+    assert json.loads((folder/'latest_status.json').read_text(encoding="utf-8"))['state'] == 'finished'
     assert len(attempts) == 3
     assert len(set(attempts)) == 1
     assert not list(folder.glob('*.tmp'))
@@ -155,7 +155,7 @@ def test_status_permanent_write_failure_keeps_previous_status(tmp_path, monkeypa
     with pytest.raises(PermissionError):
         update.write_update_status(tmp_path, {'state': 'running'})
     folder = tmp_path/'report/update_logs'
-    assert json.loads((folder/'latest_status.json').read_text())['state'] == 'finished'
+    assert json.loads((folder/'latest_status.json').read_text(encoding="utf-8"))['state'] == 'finished'
     assert not list(folder.glob('*.tmp'))
 
 
@@ -167,9 +167,9 @@ def test_launch_failure_includes_cause_in_actual_log(tmp_path):
     with pytest.raises(OSError):
         update.run_update(tmp_path, path, fail)
     folder = tmp_path/'report/update_logs'
-    status = json.loads((folder/'latest_status.json').read_text())
+    status = json.loads((folder/'latest_status.json').read_text(encoding="utf-8"))
     assert status['failure_stage'] == 'ingest'
-    assert 'Cannot start child process: test cause' in Path(status['log_path']).read_text()
+    assert 'Cannot start child process: test cause' in Path(status['log_path']).read_text(encoding="utf-8")
 
 
 def test_failed_symbol_list_belongs_to_current_attempt(tmp_path):
@@ -179,9 +179,9 @@ def test_failed_symbol_list_belongs_to_current_attempt(tmp_path):
     revised[['open', 'high', 'low', 'close']] *= .9
     assert update.run_update(tmp_path, path, offline_runner(path, revised)) == 1
     status_path = tmp_path/'report/update_logs/latest_status.json'
-    assert json.loads(status_path.read_text())['failed_symbols'] == ['FPT']
+    assert json.loads(status_path.read_text(encoding="utf-8"))['failed_symbols'] == ['FPT']
     def fails_before_any_symbol(command, **kwargs):
         print('RuntimeError: Thiếu biến môi trường: SSI_API_KEY', file=kwargs['stdout'])
         return subprocess.CompletedProcess(command, 1)
     assert update.run_update(tmp_path, path, fails_before_any_symbol) == 1
-    assert json.loads(status_path.read_text())['failed_symbols'] == []
+    assert json.loads(status_path.read_text(encoding="utf-8"))['failed_symbols'] == []
