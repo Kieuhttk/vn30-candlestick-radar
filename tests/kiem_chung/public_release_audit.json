@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-01T23:11:22.098176+07:00",
+  "tag": "v1.0-final",
+  "tag_object_sha": "2eea484f09fe7950908ad577e0aa8aa83d6e1737",
+  "release_commit": "3a06c4993d995c676cde21a08ba035cb19a5c41c",
+  "public_link": "https://github.com/Kieuhttk/vn30-candlestick-radar/tree/v1.0-final",
+  "history_count": 12,
+  "reference_commits_reachable": [
+    "e763cb8",
+    "6570a33"
+  ],
+  "required_paths_present": [
+    "data_sample/radar_demo.db",
+    "data_sample/metadata.json",
+    "data_sample/README.md",
+    "report/verification/pytest_linux_20261201.xml",
+    "report/verification/test_manifest_linux_20261201.json",
+    "report/verification/pytest_windows_20261201.xml",
+    "report/screenshots_final_20261127/capture_manifest.json"
+  ],
+  "screenshot_files": [
+    "report/screenshots_final_20261127/00_tong_quan.png",
+    "report/screenshots_final_20261127/01_radar.png",
+    "report/screenshots_final_20261127/02_ket_qua_nghien_cuu.png",
+    "report/screenshots_final_20261127/03_bieu_do.png",
+    "report/screenshots_final_20261127/04_chat_luong.png",
+    "report/screenshots_final_20261127/05_phuong_phap.png",
+    "report/screenshots_final_20261127/capture_manifest.json"
+  ],
+  "README_current_claims_verified": true,
+  "sqlite_sha256": "95d7dcb23bd27a04e02012311c5d7c8324b2ba3200060f0efaca4c24d539688e",
+  "research_cutoff": "2026-11-27",
+  "hash_checks": 270,
+  "pytest": {
+    "pytest_linux_20261201.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "250",
+      "time": "30.414",
+      "timestamp": "2026-12-01T11:00:38.026981+00:00",
+      "hostname": "5066279aa1e3"
+    },
+    "pytest_windows_20261201.xml": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "250",
+      "time": "104.655",
+      "timestamp": "2026-12-01T18:03:52.252195+07:00",
+      "hostname": "LAPTOP-GUDSRU5R"
+    }
+  },
+  "offline_demo_all_pages_passed": true,
+  "main_pages_including_references": 11,
+  "physical_pages": 15,
+  "PDF_metadata": {
+    "format": "PDF 1.7",
+    "title": "VN30 Candlestick Radar — Báo cáo nghiên cứu cuối kỳ — v1.0-final",
+    "author": "Kieu Huynh",
+    "subject": "Bản phát hành v1.0-final; mã nguồn 3a06c4993d995c676cde21a08ba035cb19a5c41c; dữ liệu chốt 27/11/2026",
+    "keywords": "VN30, SSI, FastConnect, v1.0-final, 3a06c4993d995c676cde21a08ba035cb19a5c41c, Q1, Q2, Q3",
+    "creator": "Writer",
+    "producer": "LibreOfficeDev 26.8.0.0.alpha0 (X86_64)",
+    "creationDate": "D:20261201160841Z'",
+    "modDate": "",
+    "trapped": "",
+    "encryption": null
+  },
+  "github_changed_by_this_work": false,
+  "research_rerun": false,
+  "report_files": {
+    "BCNCCK_VN30_v1.0-final.docx": "250e86e3179921b9f9d0e9578881a07f8e2282eaf5a591d168f08d2ce0c57c13",
+    "BCNCCK_VN30_v1.0-final.pdf": "8aaaefd8df941ed90ddaf0a614a8a0f0c382fc5e65d6961a966e64afd77ce7e8"
+  }
+}

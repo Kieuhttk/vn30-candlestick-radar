@@ -1,0 +1,91 @@
+{
+  "tag": "v1.0-final",
+  "commit": "3a06c4993d995c676cde21a08ba035cb19a5c41c",
+  "ssi_keys_set": false,
+  "http_requests_forbidden": true,
+  "pages": [
+    {
+      "page": "Radar",
+      "exceptions": 0,
+      "metrics": [
+        {
+          "label": "Mã có tín hiệu hôm nay",
+          "value": "17/30"
+        },
+        {
+          "label": "Cảnh báo sớm",
+          "value": "0"
+        },
+        {
+          "label": "Mã đủ dữ liệu",
+          "value": "30/30"
+        },
+        {
+          "label": "Lưu ý dữ liệu lịch sử",
+          "value": "451"
+        }
+      ],
+      "plotly_charts": 4
+    },
+    {
+      "page": "Biểu đồ",
+      "exceptions": 0,
+      "metrics": [],
+      "plotly_charts": 1
+    },
+    {
+      "page": "Kết quả nghiên cứu",
+      "exceptions": 0,
+      "metrics": [
+        {
+          "label": "Phép kiểm định hợp lệ",
+          "value": "108 / 280"
+        },
+        {
+          "label": "Vượt ngưỡng sau hiệu chỉnh",
+          "value": "0"
+        },
+        {
+          "label": "p thô nhỏ nhất",
+          "value": "0,019"
+        },
+        {
+          "label": "Sai số dự báo Sao mai/Sao hôm so với nền",
+          "value": "-0,33%"
+        },
+        {
+          "label": "Sao mai: hoàn thành ở test",
+          "value": "10,8%"
+        },
+        {
+          "label": "Sao hôm: hoàn thành ở test",
+          "value": "11,1%"
+        },
+        {
+          "label": "Sao mai · tỷ lệ hoàn thành",
+          "value": "8,04%"
+        },
+        {
+          "label": "Sao hôm · tỷ lệ hoàn thành",
+          "value": "11,54%"
+        }
+      ],
+      "plotly_charts": 3
+    },
+    {
+      "page": "Chất lượng",
+      "exceptions": 0,
+      "metrics": [],
+      "plotly_charts": 0
+    },
+    {
+      "page": "Phương pháp",
+      "exceptions": 0,
+      "metrics": [],
+      "plotly_charts": 0
+    }
+  ],
+  "network_attempts": [],
+  "demo_sha256": "95d7dcb23bd27a04e02012311c5d7c8324b2ba3200060f0efaca4c24d539688e",
+  "demo_unchanged": true
+}
