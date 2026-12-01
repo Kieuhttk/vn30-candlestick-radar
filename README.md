@@ -13,7 +13,8 @@ VN30 Candlestick Radar là ứng dụng Python giúp nhà đầu tư cá nhân v
 | Lịch thị trường suy ra | 1.254 phiên |
 | Mốc kết thúc tập ước lượng (train) | 20/05/2025 |
 | Giai đoạn đánh giá ngoài mẫu (test) | 21/05/2025–27/11/2026 |
-| Phiên bản mã đã kiểm chứng | [`6570a33`](https://github.com/Kieuhttk/vn30-candlestick-radar/tree/6570a336f7a950a6e72d8a1e0a5051677ba56536) — 239/239 kiểm thử đạt |
+| Phiên bản mã đã kiểm chứng | [`e763cb8`](https://github.com/Kieuhttk/vn30-candlestick-radar/tree/e763cb8121430243a166ac537a8e2d2569af1089) — 250/250 kiểm thử đạt |
+| Commit tham chiếu của các bảng nghiên cứu | [`6570a33`](https://github.com/Kieuhttk/vn30-candlestick-radar/tree/6570a336f7a950a6e72d8a1e0a5051677ba56536); mã phân tích số học không đổi sau commit này |
 
 [Video trình diễn](https://drive.google.com/file/d/1EazB0bksOuw-v_PtoCO4hJz-RAp6-J3M/view?usp=sharing) · [Dữ liệu demo offline](data_sample/README.md) · [Hướng dẫn nghiên cứu](docs/RESEARCH_GUIDE.md)
 
@@ -292,7 +293,8 @@ vn30-candlestick-radar/
 │   ├── maintenance/             # Công cụ bảo trì
 │   ├── backup_sqlite.py         # Sao lưu SQLite
 │   └── run_study.py             # Chạy nghiên cứu Q1–Q3
-├── tests/                       # Kiểm thử tự động
+├── tests/                       # Kiểm thử tự động (250 test)
+│   └── kiem_chung/              # Biên bản rà soát 30/11/2026 và kiểm chứng Linux
 ├── docs/                        # API, định nghĩa và hướng dẫn
 ├── data_sample/
 │   ├── radar_demo.db            # Dữ liệu demo đến 27/11/2026
@@ -306,7 +308,7 @@ vn30-candlestick-radar/
 │   ├── presentation/            # Bảng trình bày và số liệu báo cáo
 │   ├── screenshots_final_20261127/
 │   ├── calibration_oos/         # Mô phỏng và snapshot mã nguồn
-│   └── verification/            # Bằng chứng kiểm thử Windows
+│   └── verification/            # Bằng chứng kiểm thử Linux và Windows
 ├── archive/                     # Lịch sử; installers/ còn được test sử dụng
 ├── .env.example
 ├── .gitignore
@@ -314,7 +316,7 @@ vn30-candlestick-radar/
 └── README.md
 ```
 
-`storage/`, môi trường `.venv/` và log cập nhật là dữ liệu vận hành cục bộ. Thư mục `kiem_chung/` thuộc gói báo cáo nộp kèm, chứa biên bản rà soát và kiểm chứng Linux.
+`storage/`, môi trường `.venv/` và log cập nhật là dữ liệu vận hành cục bộ. Thư mục `tests/kiem_chung/` chứa biên bản rà soát và kiểm chứng Linux đi kèm báo cáo; bằng chứng chạy test theo môi trường nằm ở `report/verification/`.
 
 <a id="xu-ly-su-co"></a>
 ## 6. Xử lý sự cố thường gặp
@@ -347,7 +349,7 @@ vn30-candlestick-radar/
 | Hai chế độ Demo/Live | Đã triển khai và kiểm thử chuyển nguồn, giữ bộ lọc, cập nhật ngày. |
 | Q1–Q3 và đánh giá ngoài mẫu hồi cứu | Đã hoàn tất với bộ dữ liệu chốt 27/11/2026. |
 | Độ nhạy, MDE, đối chứng Q3, loại mã và đối chiếu lịch | Đã thực hiện trên cùng bộ chính 27/11. |
-| Kiểm thử | 239/239 test đạt tại phiên bản tham chiếu `6570a33`. |
+| Kiểm thử | 250/250 test đạt (gồm 21 test giao diện) tại phiên bản đã kiểm chứng `e763cb8`; các bảng nghiên cứu lấy từ commit tham chiếu `6570a33`. |
 | Q4 — học máy | Ngoài phạm vi phiên bản hiện tại. |
 
 ### 7.2. Kết quả nghiên cứu chốt 27/11/2026
@@ -376,7 +378,7 @@ Các kiểm tra bổ sung lượng hóa MDE, so sánh Q3 với nhóm chỉ có �
 | Dữ liệu mẫu và metadata | `data_sample/radar_demo.db`, `metadata.json` |
 | Ảnh giao diện | `report/screenshots_final_20261127/` |
 | Mô phỏng độc lập | `report/calibration_oos/` |
-| Kiểm thử Windows | `report/verification/` |
+| Kiểm thử Linux và Windows | `report/verification/` |
 
 DB demo khớp dấu vân tay train và toàn snapshot của bộ ngoài mẫu. Các bảng chính và bổ sung có mã băm khớp manifest; các phân tích bổ sung liên kết với cùng manifest chính 27/11. Mô phỏng random walk là dữ liệu giả lập độc lập với dữ liệu SSI, có thiết kế và snapshot mã nguồn riêng.
 
