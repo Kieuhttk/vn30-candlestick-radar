@@ -1,8 +1,8 @@
 {
   "commit": "3a06c4993d995c676cde21a08ba035cb19a5c41c",
-  "report_file_sha256": "250e86e3179921b9f9d0e9578881a07f8e2282eaf5a591d168f08d2ce0c57c13",
+  "report_file_sha256": "65714d9fbb94eaefddd82e6cc7c74c0a3ee17d1f1dbfebf21c860779bfa48bc5",
   "cutoff": "2026-11-27",
-  "checks": 151,
+  "checks": 161,
   "errors": [],
   "details": [
     {
@@ -692,6 +692,46 @@
     {
       "check": "Q3_replay",
       "ok": true
+    },
+    {
+      "check": "table14:morning_star_setup:alarm",
+      "ok": true
+    },
+    {
+      "check": "table14:morning_star_setup:control",
+      "ok": true
+    },
+    {
+      "check": "table14:morning_star_setup:gap",
+      "ok": true
+    },
+    {
+      "check": "table14:evening_star_setup:alarm",
+      "ok": true
+    },
+    {
+      "check": "table14:evening_star_setup:control",
+      "ok": true
+    },
+    {
+      "check": "table14:evening_star_setup:gap",
+      "ok": true
+    },
+    {
+      "check": "table15:random_walk_null:counts",
+      "ok": true
+    },
+    {
+      "check": "table15:random_walk_null:CI",
+      "ok": true
+    },
+    {
+      "check": "table15:injected_3pct:counts",
+      "ok": true
+    },
+    {
+      "check": "table15:injected_3pct:CI",
+      "ok": true
     }
   ],
   "snapshot_sha256": "bf9dd05e72bbd2a1a3e071d97435c49b0bbd4ad2957263a51bc67b8b85781192",
@@ -699,6 +739,23 @@
   "research_bootstrap_rerun": false,
   "deterministic_Q1_Q3_replayed": true,
   "report_updated": "2026-12-01",
-  "document_xml_sha256": "eba1bf0dd87ace3ec0456ab7ed8446737fb859b655ea0100077934d46eb7bb56",
-  "metadata_pages_refreshed": 15
+  "report_filename": "Báo cáo VN30.pdf",
+  "report_format": "PDF",
+  "original_uploaded_pdf_sha256": "6195a90afa07e82e731a54ea6772682a03526b5d84bb6e84672d0ed7a8983825",
+  "original_uploaded_pdf_filename": "Báo cáo VN30.pdf",
+  "pdf_links_corrected": [
+    {
+      "page": 1,
+      "old": "https://github.com/Kieuhttk/vn30-candlestick-radar",
+      "new": "https://github.com/Kieuhttk/vn30-candlestick-radar/tree/v1.0-final"
+    },
+    {
+      "page": 16,
+      "old": "https://github.com/Kieuhttk/vn30-candlestick-radar/tree/e763cb8121430243a166ac537a8e2d2569af1089",
+      "new": "https://github.com/Kieuhttk/vn30-candlestick-radar/tree/v1.0-final"
+    }
+  ],
+  "all_text_and_content_streams_unchanged": true,
+  "all_page_renders_unchanged": true,
+  "checked_at": "2026-12-01T23:43:00.313696+07:00"
 }

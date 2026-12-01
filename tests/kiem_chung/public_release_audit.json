@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T23:11:22.098176+07:00",
+  "checked_at": "2026-12-01T23:43:00.313696+07:00",
   "tag": "v1.0-final",
   "tag_object_sha": "2eea484f09fe7950908ad577e0aa8aa83d6e1737",
   "release_commit": "3a06c4993d995c676cde21a08ba035cb19a5c41c",
@@ -54,25 +54,172 @@
     }
   },
   "offline_demo_all_pages_passed": true,
-  "main_pages_including_references": 11,
-  "physical_pages": 15,
+  "main_pages_including_references": 13,
+  "physical_pages": 20,
   "PDF_metadata": {
     "format": "PDF 1.7",
-    "title": "VN30 Candlestick Radar — Báo cáo nghiên cứu cuối kỳ — v1.0-final",
+    "title": "VN30 Candlestick Radar — Báo cáo nghiên cứu cuối kỳ",
     "author": "Kieu Huynh",
     "subject": "Bản phát hành v1.0-final; mã nguồn 3a06c4993d995c676cde21a08ba035cb19a5c41c; dữ liệu chốt 27/11/2026",
-    "keywords": "VN30, SSI, FastConnect, v1.0-final, 3a06c4993d995c676cde21a08ba035cb19a5c41c, Q1, Q2, Q3",
-    "creator": "Writer",
-    "producer": "LibreOfficeDev 26.8.0.0.alpha0 (X86_64)",
-    "creationDate": "D:20261201160841Z'",
-    "modDate": "",
+    "keywords": "",
+    "creator": "Microsoft® Word for Microsoft 365",
+    "producer": "Microsoft® Word for Microsoft 365",
+    "creationDate": "D:20261201232742+07'00'",
+    "modDate": "D:20261201232742+07'00'",
     "trapped": "",
     "encryption": null
   },
-  "github_changed_by_this_work": false,
   "research_rerun": false,
   "report_files": {
-    "BCNCCK_VN30_v1.0-final.docx": "250e86e3179921b9f9d0e9578881a07f8e2282eaf5a591d168f08d2ce0c57c13",
-    "BCNCCK_VN30_v1.0-final.pdf": "8aaaefd8df941ed90ddaf0a614a8a0f0c382fc5e65d6961a966e64afd77ce7e8"
-  }
+    "Báo cáo VN30.pdf": "65714d9fbb94eaefddd82e6cc7c74c0a3ee17d1f1dbfebf21c860779bfa48bc5"
+  },
+  "cover_pages": 1,
+  "contents_and_lists_pages": 2,
+  "appendix_pages": 4,
+  "original_uploaded_pdf_sha256": "6195a90afa07e82e731a54ea6772682a03526b5d84bb6e84672d0ed7a8983825",
+  "numerical_report_checks": 161,
+  "PDF_visual_preservation": {
+    "source_sha256": "6195a90afa07e82e731a54ea6772682a03526b5d84bb6e84672d0ed7a8983825",
+    "corrected_sha256": "65714d9fbb94eaefddd82e6cc7c74c0a3ee17d1f1dbfebf21c860779bfa48bc5",
+    "corrections": [
+      {
+        "page": 1,
+        "old": "https://github.com/Kieuhttk/vn30-candlestick-radar",
+        "new": "https://github.com/Kieuhttk/vn30-candlestick-radar/tree/v1.0-final"
+      },
+      {
+        "page": 16,
+        "old": "https://github.com/Kieuhttk/vn30-candlestick-radar/tree/e763cb8121430243a166ac537a8e2d2569af1089",
+        "new": "https://github.com/Kieuhttk/vn30-candlestick-radar/tree/v1.0-final"
+      }
+    ],
+    "page_count": 20,
+    "all_page_renders_identical": true,
+    "all_text_and_content_streams_identical": true,
+    "metadata_identical": true,
+    "pages": [
+      {
+        "page": 1,
+        "same_render_sha256": "b38921c806601eb802a5d1e911bce7ea32763aabcf637b81788bd6887a069fbc",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 2,
+        "same_render_sha256": "6dd87bcd8f9edb1637a68e0c2c31e1463ae9ef1507b830f59b2460e27a185227",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 3,
+        "same_render_sha256": "76488059288fefef53db3b1390451c5ac6a1963691198c77813d5675c451f9e8",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 4,
+        "same_render_sha256": "81fb6cd31674554129f0261900acd7560be675d4e4f0f64a5bf45b6650ca7898",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 5,
+        "same_render_sha256": "6207e715177b466a19024000a508701a56e97dd3deb91f9e78ce30e0e29be819",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 6,
+        "same_render_sha256": "099b722f6ad0e8dc9addf4ef3dacfd5ba0323405bc2a41830ec2ee4e8cd0edce",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 7,
+        "same_render_sha256": "2f8e747560a0d62e07cf02e340e987abbcbe0a0a4becd277b38d90d6823e86e7",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 8,
+        "same_render_sha256": "c5f3f52e3ecaba5b21488caf65f989e5587565b2f7e42d4a83b52b6c06bad18a",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 9,
+        "same_render_sha256": "d3a09caefc5aa2b2f090e1664e571efa8b9a5fae5ee7c70310289b86255fa059",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 10,
+        "same_render_sha256": "974dab1023978f92cab62f7957fafcc5f6e76ae79e6e76e076f16e3d4ad481d0",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 11,
+        "same_render_sha256": "164f691abd1bfcd80a2ebb3950b46356f55ba430d1aab6d8fb2f627adb692df7",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 12,
+        "same_render_sha256": "a84ad8dcfe1d75059f344d755efefe8074ddd2c0470ea2a958649842a9b5b826",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 13,
+        "same_render_sha256": "e9ef216a14b22b70f59a036a90fd819980851ca302175ca7e176a16c8dda0c85",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 14,
+        "same_render_sha256": "53c905b974a95164839fb5248d69c0006afb4f8b9adddbf57b33dd1174c3d2fa",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 15,
+        "same_render_sha256": "6af80bd9bde209ed80b3fabd2bab7dde9019464f668e7439ce25d6101b5ca81b",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 16,
+        "same_render_sha256": "1c13bea6703b8edd82e0fa4de4696e1ef45390314590bb3d47c7eed722265f09",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 17,
+        "same_render_sha256": "40bfb4aeb9484b188a1b0574c1f8a2c7824060a2ddde222d1e6dd2f52b8f5e73",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 18,
+        "same_render_sha256": "d3aad32fed8e6d6c106aa3ea6d3afa7e1fdd89f15c47e8414622729dac110767",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 19,
+        "same_render_sha256": "ce5a94b0f23750f1c34bff73cd758d1f373f59f879e17764a87f95b42b88a39a",
+        "identical_text": true,
+        "identical_content_streams": true
+      },
+      {
+        "page": 20,
+        "same_render_sha256": "bced4fceb8197a849565c78e5867a2055203e515bf90ba2baaabae64c47ffe30",
+        "identical_text": true,
+        "identical_content_streams": true
+      }
+    ]
+  },
+  "evidence_repository_base_commit": "564633b9c4d8a9dcd76ab8f15f970db263e1b0a1",
+  "production_code_and_research_unchanged_since_release": true
 }
