@@ -21,3 +21,9 @@ venv/
 # Khác
 .vscode/
 .idea/
+
+# Bản sao lưu cục bộ và tệp vá tạm của giao diện
+/archive/backups/
+/src/app/*.bak
+/src/app/*.diff
+/src/app/*.patch

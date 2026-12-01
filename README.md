@@ -244,14 +244,20 @@ Q2 sử dụng kỳ hạn **1/3/5/10/20 phiên**, phí **20/40 bps** và nhóm *
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Phiên bản tham chiếu [`6570a33`](https://github.com/Kieuhttk/vn30-candlestick-radar/tree/6570a336f7a950a6e72d8a1e0a5051677ba56536) có **239 kiểm thử đạt**, gồm **14 kiểm thử giao diện**, không có failed/error/skip.
+Bộ mã nguồn ứng dụng và kiểm thử tại [`e763cb8`](https://github.com/Kieuhttk/vn30-candlestick-radar/tree/e763cb8121430243a166ac537a8e2d2569af1089) có **250 kiểm thử đạt**, gồm **21 kiểm thử giao diện**, không có failed/error/skip. Các tệp JSON và nhật ký UTF-8 được đọc với bảng mã chỉ định, độc lập với bảng mã mặc định của Windows.
 
-| Lần kiểm chứng | Kết quả | Thời gian pytest | Bằng chứng |
-|---|---|---|---|
-| Windows 11, Python 3.12.8 | 239 passed | 77,12 giây | `report/verification/pytest_final.log`, `pytest_final.xml`, `test_manifest.json` trong repo |
-| Linux, Python 3.12 | 239 passed | 28,56 giây | `kiem_chung/pytest_final.xml` và `audit_final.json` trong gói báo cáo |
+| Môi trường đã kiểm chứng | Kết quả | Bằng chứng |
+|---|---|---|
+| Linux, Python 3.12.14 | 250 passed | `report/verification/pytest_linux_20261201.xml`, `test_manifest_linux_20261201.json` |
+| Windows, chạy ngày 01/12/2026 | 250 passed trong 105,11 giây | `report/verification/pytest_windows_20261201.xml` |
 
-Hai thời gian thuộc hai môi trường chạy khác nhau. Cả hai lần dùng NumPy 2.5.5 và pandas 3.1.1.
+Trên Windows, chạy trực tiếp bằng Python của dự án để lưu XML từ môi trường Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q --junitxml=report/verification/pytest_windows_20261201.xml
+```
+
+XML ghi số test, lỗi và thời gian thực tế của từng lần chạy. [Hồ sơ kiểm chứng](report/verification/README.md) phân biệt các lần chạy theo môi trường; việc kiểm thử không gọi SSI hoặc thay đổi snapshot nghiên cứu.
 
 Ảnh giao diện chốt được lưu tại `report/screenshots_final_20261127/`. Để chụp thêm, giữ dashboard đang mở ở Demo và chạy trong terminal thứ hai:
 

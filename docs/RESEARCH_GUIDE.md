@@ -559,8 +559,9 @@ Khi chạy lại ngày sau 27/11, số liệu vẫn chỉ lấy đến 27/11, nh
 Dừng dashboard nếu cần rồi dùng terminal dự án chính đã chạy phần chuẩn bị:
 ```powershell
 New-Item -ItemType Directory -Force -Path report/verification | Out-Null
-& $py -m pytest -q --junitxml=report/verification/pytest_final.xml 2>&1 |
-    Tee-Object -FilePath report/verification/pytest_final.log
+if ($env:OS -ne "Windows_NT") { throw "Run this block on Windows." }
+& $py -m pytest -q --junitxml=report/verification/pytest_windows_20261201.xml 2>&1 |
+    Tee-Object -FilePath report/verification/pytest_windows_20261201.log
 if ($LASTEXITCODE -ne 0) { throw "Tests failed. Do not finalize." }
 ```
 
@@ -571,11 +572,12 @@ Sau khi test đạt, tạo metadata từ XML thực tế:
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 import xml.etree.ElementTree as ET
-import json,hashlib,platform
+import json,hashlib,platform,subprocess,sys,locale
 import numpy as np
 import pandas as pd
 folder=Path("report/verification")
-xml=folder/"pytest_final.xml"
+assert platform.system()=="Windows", "Windows verification requires Windows"
+xml=folder/"pytest_windows_20261201.xml"
 cases=list(ET.parse(xml).getroot().iter("testcase"))
 failed=sum(c.find("failure") is not None for c in cases)
 errors=sum(c.find("error") is not None for c in cases)
@@ -587,19 +589,19 @@ record=dict(
     total=len(cases),passed=len(cases)-failed-errors-skipped,
     failed=failed,errors=errors,skipped=skipped,
     python=platform.python_version(),platform=platform.platform(),
+    git_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+    default_encoding=locale.getencoding(),utf8_mode=sys.flags.utf8_mode,
     numpy=np.__version__,pandas=pd.__version__,
     junit_sha256=hashlib.sha256(xml.read_bytes()).hexdigest(),
     source_hashes={p.as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(sources)}
 )
-(folder/"test_manifest.json").write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding="utf-8")
+(folder/"test_manifest_windows_20261201.json").write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding="utf-8")
 print("TEST_MANIFEST_READY",record["passed"])
 '@ | & $py -
 if ($LASTEXITCODE -ne 0) { throw "Test manifest creation failed." }
 ```
 
-Kỳ vọng bộ hiện tại là 234 passed; số thực tế mới là bằng chứng. Nếu chưa phải 234, kiểm tra bản vá watchlist và source tests đã đồng bộ; không sửa báo cáo cho bằng con số mong muốn.
-
-README phải ghi đúng demo đã có, kết quả đã kiểm chứng và số test. Thay câu trạng thái cũ “chưa chốt” chỉ khi thực sự đã hoàn tất các kiểm tra. Giữ lịch sử kiểm chứng 229 ở tài liệu lịch sử nếu nêu đúng ngày/phiên bản, không dùng như tổng hiện hành.
+Bộ mã nguồn ứng dụng và kiểm thử tại `e763cb8` có 250 kiểm thử, gồm 21 kiểm thử giao diện. XML và manifest Windows lấy số lượng, kết quả và thời gian trực tiếp từ lần chạy trên Windows; hồ sơ Linux được lưu riêng trong `report/verification/`. Hai loại bằng chứng không thay thế cho nhau. Kết quả Q1–Q3 giữ nguyên vì mã số học và snapshot không thay đổi khi sửa bảng mã kiểm thử hoặc dọn tệp thừa.
 
 ### 10B. Kiểm tra những gì sẽ lên Git
 

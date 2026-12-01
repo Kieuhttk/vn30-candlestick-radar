@@ -1,0 +1,12 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "simulation": "Path.read_text with omitted encoding uses cp1252; actual OS is Linux, not a Windows run",
+  "test": "test_launch_failure_includes_cause_in_actual_log",
+  "source_sha256": "5b0c12b2a28abe84603c0787c94a99ba92a412576119471347cc6899ba625c18",
+  "before_utf8_fix": {
+    "exception": "UnicodeDecodeError",
+    "encoding": "charmap",
+    "reason": "character maps to <undefined>"
+  },
+  "after_utf8_fix": "passed"
+}
